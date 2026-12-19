@@ -1,24 +1,61 @@
+using System;
+using System.IO;
+
 namespace ConduitTeeJunction
 {
-    public static class TeeStrings
+    public static class STRINGS
     {
+        public static class BUILDINGS
+        {
+            public static class PREFABS
+            {
+                public static class LIQUIDSPLITTERTEE
+                {
+                    public static LocString NAME = "<link=\"LIQUIDSPLITTERTEE\">Liquid Splitter Tee</link>";
+                    public static LocString DESC = "A compact tee fitting with a switchable priority valve, enabling prioritized liquid routing and overflow without complex bridge arrays.";
+                    public static LocString EFFECT = "Splits one <link=\"ELEMENTS_LIQUID\">Liquid</link> conduit into two outputs: the <b>Green Port</b> and the <b>Orange Port</b> (1-in, 2-out).\n\nToggle between <b>Green Port Priority</b> and <b>Orange Port Priority</b> with one click. Excess flow automatically overflows through the secondary output when the prioritized output is full or blocked.";
+                }
+
+                public static class LIQUIDMERGERTEE
+                {
+                    public static LocString NAME = "<link=\"LIQUIDMERGERTEE\">Liquid Merger Tee</link>";
+                    public static LocString DESC = "A compact tee fitting with a switchable priority check valve, letting you set primary and backup liquid sources without building bridge junctions.";
+                    public static LocString EFFECT = "Merges two <link=\"ELEMENTS_LIQUID\">Liquid</link> inputs from the <b>White Port</b> and the <b>Orange Port</b> into a single output (2-in, 1-out).\n\nToggle between <b>White Port Priority</b> and <b>Orange Port Priority</b> with one click. When the prioritized input is empty or not full, flow is automatically supplemented from the secondary input.";
+                }
+
+                public static class GASSPLITTERTEE
+                {
+                    public static LocString NAME = "<link=\"GASSPLITTERTEE\">Gas Splitter Tee</link>";
+                    public static LocString DESC = "A compact tee fitting with a switchable priority damper, enabling prioritized gas delivery and overflow without gas bridge routing.";
+                    public static LocString EFFECT = "Splits one <link=\"ELEMENTS_GAS\">Gas</link> conduit into two outputs: the <b>Green Port</b> and the <b>Orange Port</b> (1-in, 2-out).\n\nToggle between <b>Green Port Priority</b> and <b>Orange Port Priority</b> with one click. Excess flow automatically overflows through the secondary output when the prioritized output is full or blocked.";
+                }
+
+                public static class GASMERGERTEE
+                {
+                    public static LocString NAME = "<link=\"GASMERGERTEE\">Gas Merger Tee</link>";
+                    public static LocString DESC = "A compact tee fitting with a switchable priority one-way valve, letting you set primary and backup gas sources without gas bridge junctions.";
+                    public static LocString EFFECT = "Merges two <link=\"ELEMENTS_GAS\">Gas</link> inputs from the <b>White Port</b> and the <b>Orange Port</b> into a single output (2-in, 1-out).\n\nToggle between <b>White Port Priority</b> and <b>Orange Port Priority</b> with one click. When the prioritized input is empty or not full, flow is automatically supplemented from the secondary input.";
+                }
+            }
+        }
+
         public static class UI
         {
             public static class UISIDESCREENS
             {
                 public static class CONDUIT_TEE
                 {
-                    public const string SPLITTER_GREEN_FIRST_LABEL = "绿口输出优先（直通端）";
-                    public const string SPLITTER_GREEN_FIRST_TOOLTIP = "优先从<b>绿口（直通输出端）</b>输出流体；当绿口满管或受阻时，自动从<b>橙口（中心侧支端）</b>溢出。";
+                    public static LocString SPLITTER_GREEN_FIRST_LABEL = "Green Port Priority (Inline)";
+                    public static LocString SPLITTER_GREEN_FIRST_TOOLTIP = "Prioritizes output through the <b>Green Port (Inline Output)</b>. Overflows through the <b>Orange Port (Center Branch)</b> when the Green Port is full or blocked.";
 
-                    public const string SPLITTER_ORANGE_FIRST_LABEL = "橙口输出优先（侧支端）";
-                    public const string SPLITTER_ORANGE_FIRST_TOOLTIP = "优先从<b>橙口（中心侧支端）</b>输出流体；当橙口满管或受阻时，自动从<b>绿口（直通输出端）</b>溢出。";
+                    public static LocString SPLITTER_ORANGE_FIRST_LABEL = "Orange Port Priority (Branch)";
+                    public static LocString SPLITTER_ORANGE_FIRST_TOOLTIP = "Prioritizes output through the <b>Orange Port (Center Branch)</b>. Overflows through the <b>Green Port (Inline Output)</b> when the Orange Port is full or blocked.";
 
-                    public const string MERGER_WHITE_FIRST_LABEL = "白口输入优先（直通端）";
-                    public const string MERGER_WHITE_FIRST_TOOLTIP = "优先从<b>白口（直通输入端）</b>抽取流体；当白口无流体或不满一格时，自动从<b>橙口（中心侧支端）</b>补充。";
+                    public static LocString MERGER_WHITE_FIRST_LABEL = "White Port Priority (Inline)";
+                    public static LocString MERGER_WHITE_FIRST_TOOLTIP = "Prioritizes input from the <b>White Port (Inline Input)</b>. Supplements from the <b>Orange Port (Center Branch)</b> when the White Port is empty or not full.";
 
-                    public const string MERGER_ORANGE_FIRST_LABEL = "橙口输入优先（侧支端）";
-                    public const string MERGER_ORANGE_FIRST_TOOLTIP = "优先从<b>橙口（中心侧支端）</b>抽取流体；当橙口无流体或不满一格时，自动从<b>白口（直通输入端）</b>补充。";
+                    public static LocString MERGER_ORANGE_FIRST_LABEL = "Orange Port Priority (Branch)";
+                    public static LocString MERGER_ORANGE_FIRST_TOOLTIP = "Prioritizes input from the <b>Orange Port (Center Branch)</b>. Supplements from the <b>White Port (Inline Input)</b> when the Orange Port is empty or not full.";
                 }
             }
 
@@ -26,12 +63,12 @@ namespace ConduitTeeJunction
             {
                 public static class CONDUIT_TEE
                 {
-                    public const string SWITCH_TO_ORANGE = "切换为：橙口优先";
-                    public const string SWITCH_TO_GREEN = "切换为：绿口优先";
-                    public const string SWITCH_TO_WHITE = "切换为：白口优先";
+                    public static LocString SWITCH_TO_ORANGE = "Switch to: Orange First";
+                    public static LocString SWITCH_TO_GREEN = "Switch to: Green First";
+                    public static LocString SWITCH_TO_WHITE = "Switch to: White First";
 
-                    public const string SPLITTER_SWAP_TOOLTIP = "在「绿口输出优先」与「橙口输出优先」之间一键切换。";
-                    public const string MERGER_SWAP_TOOLTIP = "在「白口输入优先」与「橙口输入优先」之间一键切换。";
+                    public static LocString SPLITTER_SWAP_TOOLTIP = "Quickly toggle between Green Port Priority and Orange Port Priority.";
+                    public static LocString MERGER_SWAP_TOOLTIP = "Quickly toggle between White Port Priority and Orange Port Priority.";
                 }
             }
         }
@@ -42,60 +79,94 @@ namespace ConduitTeeJunction
             {
                 public static class CONDUIT_TEE_SPLITTER
                 {
-                    public const string GREEN_FIRST = "分流优先级: 绿口输出优先（余量溢至橙口）";
-                    public const string ORANGE_FIRST = "分流优先级: 橙口输出优先（余量溢至绿口）";
-                    public const string TOOLTIP = "可在右侧选项或底部按钮中一键切换「绿口优先」与「橙口优先」。";
+                    public static LocString GREEN_FIRST = "Split Priority: Green Port First (Overflow to Orange)";
+                    public static LocString ORANGE_FIRST = "Split Priority: Orange Port First (Overflow to Green)";
+                    public static LocString TOOLTIP = "Use the side screen options or action button below to toggle between Green Port Priority and Orange Port Priority.";
                 }
 
                 public static class CONDUIT_TEE_MERGER
                 {
-                    public const string WHITE_FIRST = "合流优先级: 白口输入优先（不足由橙口补充）";
-                    public const string ORANGE_FIRST = "合流优先级: 橙口输入优先（不足由白口补充）";
-                    public const string TOOLTIP = "可在右侧选项或底部按钮中一键切换「白口优先」与「橙口优先」。";
+                    public static LocString WHITE_FIRST = "Merge Priority: White Port First (Backup from Orange)";
+                    public static LocString ORANGE_FIRST = "Merge Priority: Orange Port First (Backup from White)";
+                    public static LocString TOOLTIP = "Use the side screen options or action button below to toggle between White Port Priority and Orange Port Priority.";
                 }
             }
         }
+    }
 
-        public static void RegisterAllStrings()
+    public static class TeeStrings
+    {
+        private static bool keysRegistered;
+        private static string cachedModDir;
+
+        public static void RegisterAndLoadTranslations(string modDir)
         {
-            string liquidLink = global::STRINGS.UI.FormatAsLink("液体", "ELEMENTS_LIQUID");
-            string gasLink = global::STRINGS.UI.FormatAsLink("气体", "ELEMENTS_GAS");
+            if (!string.IsNullOrEmpty(modDir))
+            {
+                cachedModDir = modDir;
+            }
 
-            // 1. 液体分流三通（一输入二输出）
-            RegisterBuildingStrings(
-                LiquidSplitterTeeConfig.ID,
-                "液体分流三通",
-                "集成了可切换优先级阀芯的简易三通管件，无需复杂液桥阵列即可实现优先供液与溢流排放。",
-                $"将一路{liquidLink}管道分流至<b>绿口</b>与<b>橙口</b>两个输出端（一进二出）。\n\n支持一键切换<b>绿口优先</b>或<b>橙口优先</b>：优先输出端满管或受阻时，余量自动从另一输出端溢出。");
+            if (!keysRegistered)
+            {
+                LocString.CreateLocStringKeys(typeof(STRINGS), "");
+                Localization.RegisterForTranslation(typeof(STRINGS));
+                keysRegistered = true;
+            }
 
-            // 2. 液体合流三通（二输入一输出）
-            RegisterBuildingStrings(
-                LiquidMergerTeeConfig.ID,
-                "液体合流三通",
-                "集成了可切换优先级止回结构的简易三通管件，无需搭建液桥并线即可指定主副水源汇入顺序。",
-                $"将<b>白口</b>与<b>橙口</b>两路{liquidLink}输入汇合至一路输出（二进一出）。\n\n支持一键切换<b>白口优先</b>或<b>橙口优先</b>：优先输入端无流量或不满时，自动由另一输入端补流。");
+            string effectiveModDir = !string.IsNullOrEmpty(modDir) ? modDir : cachedModDir;
+            if (string.IsNullOrEmpty(effectiveModDir))
+            {
+                return;
+            }
 
-            // 3. 气体分流三通（一输入二输出）
-            RegisterBuildingStrings(
-                GasSplitterTeeConfig.ID,
-                "气体分流三通",
-                "集成了可切换优先级风门的简易三通管件，无需气桥绕线即可实现优先供气与余气溢流。",
-                $"将一路{gasLink}管道分流至<b>绿口</b>与<b>橙口</b>两个输出端（一进二出）。\n\n支持一键切换<b>绿口优先</b>或<b>橙口优先</b>：优先输出端满管或受阻时，余量自动从另一输出端溢出。");
+            Localization.Locale locale = Localization.GetLocale();
+            if (locale == null)
+            {
+                return;
+            }
 
-            // 4. 气体合流三通（二输入一输出）
-            RegisterBuildingStrings(
-                GasMergerTeeConfig.ID,
-                "气体合流三通",
-                "集成了可切换优先级单向阀的简易三通管件，无需搭建气桥并线即可指定主副气源汇入顺序。",
-                $"将<b>白口</b>与<b>橙口</b>两路{gasLink}输入汇合至一路输出（二进一出）。\n\n支持一键切换<b>白口优先</b>或<b>橙口优先</b>：优先输入端无流量或不满时，自动由另一输入端补流。");
+            string translationsDir = Path.Combine(effectiveModDir, "translations");
+            string poPath = null;
+
+            if (!string.IsNullOrEmpty(locale.Code))
+            {
+                string exactPath = Path.Combine(translationsDir, locale.Code + ".po");
+                if (File.Exists(exactPath))
+                {
+                    poPath = exactPath;
+                }
+            }
+
+            if (poPath == null &&
+                (locale.Lang == Localization.Language.Chinese ||
+                 (!string.IsNullOrEmpty(locale.Code) && locale.Code.StartsWith("zh", StringComparison.OrdinalIgnoreCase))))
+            {
+                string zhPath = Path.Combine(translationsDir, "zh.po");
+                if (File.Exists(zhPath))
+                {
+                    poPath = zhPath;
+                }
+            }
+
+            if (poPath != null)
+            {
+                Localization.OverloadStrings(Localization.LoadStringsFile(poPath, false));
+            }
         }
 
-        private static void RegisterBuildingStrings(string buildingId, string name, string desc, string effect)
+        public static string Get(LocString locString)
         {
-            string upper = buildingId.ToUpperInvariant();
-            Strings.Add($"STRINGS.BUILDINGS.PREFABS.{upper}.NAME", global::STRINGS.UI.FormatAsLink(name, buildingId));
-            Strings.Add($"STRINGS.BUILDINGS.PREFABS.{upper}.DESC", desc);
-            Strings.Add($"STRINGS.BUILDINGS.PREFABS.{upper}.EFFECT", effect);
+            if (locString == null)
+            {
+                return string.Empty;
+            }
+
+            if (locString.key.IsValid() && Strings.TryGet(locString.key, out StringEntry entry))
+            {
+                return entry.String;
+            }
+
+            return locString.text;
         }
     }
 }

@@ -110,15 +110,15 @@ namespace ConduitTeeJunction
                 {
                     new FewOptionSideScreen.IFewOptionSideScreen.Option(
                         PrimaryPortFirstTag,
-                        TeeStrings.UI.UISIDESCREENS.CONDUIT_TEE.SPLITTER_GREEN_FIRST_LABEL,
+                        TeeStrings.Get(STRINGS.UI.UISIDESCREENS.CONDUIT_TEE.SPLITTER_GREEN_FIRST_LABEL),
                         new Tuple<Sprite, Color>(icon, GreenPortColor),
-                        TeeStrings.UI.UISIDESCREENS.CONDUIT_TEE.SPLITTER_GREEN_FIRST_TOOLTIP),
+                        TeeStrings.Get(STRINGS.UI.UISIDESCREENS.CONDUIT_TEE.SPLITTER_GREEN_FIRST_TOOLTIP)),
 
                     new FewOptionSideScreen.IFewOptionSideScreen.Option(
                         SecondaryPortFirstTag,
-                        TeeStrings.UI.UISIDESCREENS.CONDUIT_TEE.SPLITTER_ORANGE_FIRST_LABEL,
+                        TeeStrings.Get(STRINGS.UI.UISIDESCREENS.CONDUIT_TEE.SPLITTER_ORANGE_FIRST_LABEL),
                         new Tuple<Sprite, Color>(icon, OrangePortColor),
-                        TeeStrings.UI.UISIDESCREENS.CONDUIT_TEE.SPLITTER_ORANGE_FIRST_TOOLTIP)
+                        TeeStrings.Get(STRINGS.UI.UISIDESCREENS.CONDUIT_TEE.SPLITTER_ORANGE_FIRST_TOOLTIP))
                 };
             }
 
@@ -126,15 +126,15 @@ namespace ConduitTeeJunction
             {
                 new FewOptionSideScreen.IFewOptionSideScreen.Option(
                     PrimaryPortFirstTag,
-                    TeeStrings.UI.UISIDESCREENS.CONDUIT_TEE.MERGER_WHITE_FIRST_LABEL,
+                    TeeStrings.Get(STRINGS.UI.UISIDESCREENS.CONDUIT_TEE.MERGER_WHITE_FIRST_LABEL),
                     new Tuple<Sprite, Color>(icon, WhitePortColor),
-                    TeeStrings.UI.UISIDESCREENS.CONDUIT_TEE.MERGER_WHITE_FIRST_TOOLTIP),
+                    TeeStrings.Get(STRINGS.UI.UISIDESCREENS.CONDUIT_TEE.MERGER_WHITE_FIRST_TOOLTIP)),
 
                 new FewOptionSideScreen.IFewOptionSideScreen.Option(
                     SecondaryPortFirstTag,
-                    TeeStrings.UI.UISIDESCREENS.CONDUIT_TEE.MERGER_ORANGE_FIRST_LABEL,
+                    TeeStrings.Get(STRINGS.UI.UISIDESCREENS.CONDUIT_TEE.MERGER_ORANGE_FIRST_LABEL),
                     new Tuple<Sprite, Color>(icon, OrangePortColor),
-                    TeeStrings.UI.UISIDESCREENS.CONDUIT_TEE.MERGER_ORANGE_FIRST_TOOLTIP)
+                    TeeStrings.Get(STRINGS.UI.UISIDESCREENS.CONDUIT_TEE.MERGER_ORANGE_FIRST_TOOLTIP))
             };
         }
 
@@ -414,17 +414,17 @@ namespace ConduitTeeJunction
 
             if (mode == TeeMode.Splitter)
             {
-                buttonText = preferSecondaryPort
-                    ? TeeStrings.UI.USERMENUACTIONS.CONDUIT_TEE.SWITCH_TO_GREEN
-                    : TeeStrings.UI.USERMENUACTIONS.CONDUIT_TEE.SWITCH_TO_ORANGE;
-                buttonTooltip = TeeStrings.UI.USERMENUACTIONS.CONDUIT_TEE.SPLITTER_SWAP_TOOLTIP;
+                buttonText = TeeStrings.Get(preferSecondaryPort
+                    ? STRINGS.UI.USERMENUACTIONS.CONDUIT_TEE.SWITCH_TO_GREEN
+                    : STRINGS.UI.USERMENUACTIONS.CONDUIT_TEE.SWITCH_TO_ORANGE);
+                buttonTooltip = TeeStrings.Get(STRINGS.UI.USERMENUACTIONS.CONDUIT_TEE.SPLITTER_SWAP_TOOLTIP);
             }
             else
             {
-                buttonText = preferSecondaryPort
-                    ? TeeStrings.UI.USERMENUACTIONS.CONDUIT_TEE.SWITCH_TO_WHITE
-                    : TeeStrings.UI.USERMENUACTIONS.CONDUIT_TEE.SWITCH_TO_ORANGE;
-                buttonTooltip = TeeStrings.UI.USERMENUACTIONS.CONDUIT_TEE.MERGER_SWAP_TOOLTIP;
+                buttonText = TeeStrings.Get(preferSecondaryPort
+                    ? STRINGS.UI.USERMENUACTIONS.CONDUIT_TEE.SWITCH_TO_WHITE
+                    : STRINGS.UI.USERMENUACTIONS.CONDUIT_TEE.SWITCH_TO_ORANGE);
+                buttonTooltip = TeeStrings.Get(STRINGS.UI.USERMENUACTIONS.CONDUIT_TEE.MERGER_SWAP_TOOLTIP);
             }
 
             Game.Instance.userMenu.AddButton(
@@ -487,14 +487,14 @@ namespace ConduitTeeJunction
         {
             if (mode == TeeMode.Splitter)
             {
-                return preferSecondaryPort
-                    ? TeeStrings.BUILDING.STATUSITEMS.CONDUIT_TEE_SPLITTER.ORANGE_FIRST
-                    : TeeStrings.BUILDING.STATUSITEMS.CONDUIT_TEE_SPLITTER.GREEN_FIRST;
+                return TeeStrings.Get(preferSecondaryPort
+                    ? STRINGS.BUILDING.STATUSITEMS.CONDUIT_TEE_SPLITTER.ORANGE_FIRST
+                    : STRINGS.BUILDING.STATUSITEMS.CONDUIT_TEE_SPLITTER.GREEN_FIRST);
             }
 
-            return preferSecondaryPort
-                ? TeeStrings.BUILDING.STATUSITEMS.CONDUIT_TEE_MERGER.ORANGE_FIRST
-                : TeeStrings.BUILDING.STATUSITEMS.CONDUIT_TEE_MERGER.WHITE_FIRST;
+            return TeeStrings.Get(preferSecondaryPort
+                ? STRINGS.BUILDING.STATUSITEMS.CONDUIT_TEE_MERGER.ORANGE_FIRST
+                : STRINGS.BUILDING.STATUSITEMS.CONDUIT_TEE_MERGER.WHITE_FIRST);
         }
 
         private static void EnsureStatusItems()
@@ -515,7 +515,7 @@ namespace ConduitTeeJunction
                     data is ConduitTee tee ? tee.FormatPriorityStatusText() : str;
 
                 splitterStatusItem.resolveTooltipCallback = (str, data) =>
-                    TeeStrings.BUILDING.STATUSITEMS.CONDUIT_TEE_SPLITTER.TOOLTIP;
+                    TeeStrings.Get(STRINGS.BUILDING.STATUSITEMS.CONDUIT_TEE_SPLITTER.TOOLTIP);
             }
 
             if (mergerStatusItem == null)
@@ -534,7 +534,7 @@ namespace ConduitTeeJunction
                     data is ConduitTee tee ? tee.FormatPriorityStatusText() : str;
 
                 mergerStatusItem.resolveTooltipCallback = (str, data) =>
-                    TeeStrings.BUILDING.STATUSITEMS.CONDUIT_TEE_MERGER.TOOLTIP;
+                    TeeStrings.Get(STRINGS.BUILDING.STATUSITEMS.CONDUIT_TEE_MERGER.TOOLTIP);
             }
         }
     }

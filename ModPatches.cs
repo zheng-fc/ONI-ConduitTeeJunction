@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.IO;
 using HarmonyLib;
 using KMod;
 using TUNING;
@@ -7,10 +8,24 @@ namespace ConduitTeeJunction
 {
     public sealed class Mod : UserMod2
     {
+        internal static string ModDir { get; private set; }
+
         public override void OnLoad(Harmony harmony)
         {
             base.OnLoad(harmony);
-            TeeStrings.RegisterAllStrings();
+            ModDir = !string.IsNullOrEmpty(path)
+                ? path
+                : Path.GetDirectoryName(typeof(Mod).Assembly.Location);
+            TeeStrings.RegisterAndLoadTranslations(ModDir);
+        }
+    }
+
+    [HarmonyPatch(typeof(Localization), nameof(Localization.Initialize))]
+    internal static class Patch_Localization_Initialize
+    {
+        private static void Postfix()
+        {
+            TeeStrings.RegisterAndLoadTranslations(Mod.ModDir);
         }
     }
 
@@ -22,7 +37,7 @@ namespace ConduitTeeJunction
     {
         private static void Prefix()
         {
-            TeeStrings.RegisterAllStrings();
+            TeeStrings.RegisterAndLoadTranslations(Mod.ModDir);
 
             string liquidSubcat = FindSubcategory("Plumbing", LiquidConduitBridgeConfig.ID, "pipes");
             ModUtil.AddBuildingToPlanScreen(

@@ -1,0 +1,164 @@
+msgid ""
+msgstr ""
+"Application: Oxygen Not Included\n"
+"POT Version: 2.0\n"
+"Project-Id-Version: ConduitTeeJunction 1.1.0\n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. ConduitTeeJunction.STRINGS.BUILDINGS.PREFABS.LIQUIDSPLITTERTEE.NAME
+msgctxt "STRINGS.BUILDINGS.PREFABS.LIQUIDSPLITTERTEE.NAME"
+msgid "<link=\"LIQUIDSPLITTERTEE\">Liquid Splitter Tee</link>"
+msgstr "<link=\"LIQUIDSPLITTERTEE\">液体分流三通</link>"
+
+#. ConduitTeeJunction.STRINGS.BUILDINGS.PREFABS.LIQUIDSPLITTERTEE.DESC
+msgctxt "STRINGS.BUILDINGS.PREFABS.LIQUIDSPLITTERTEE.DESC"
+msgid "A compact tee fitting with a switchable priority valve, enabling prioritized liquid routing and overflow without complex bridge arrays."
+msgstr "集成了可切换优先级阀芯的简易三通管件，无需复杂液桥阵列即可实现优先供液与溢流排放。"
+
+#. ConduitTeeJunction.STRINGS.BUILDINGS.PREFABS.LIQUIDSPLITTERTEE.EFFECT
+msgctxt "STRINGS.BUILDINGS.PREFABS.LIQUIDSPLITTERTEE.EFFECT"
+msgid "Splits one <link=\"ELEMENTS_LIQUID\">Liquid</link> conduit into two outputs: the <b>Green Port</b> and the <b>Orange Port</b> (1-in, 2-out).\n\nToggle between <b>Green Port Priority</b> and <b>Orange Port Priority</b> with one click. Excess flow automatically overflows through the secondary output when the prioritized output is full or blocked."
+msgstr "将一路<link=\"ELEMENTS_LIQUID\">液体</link>管道分流至<b>绿口</b>与<b>橙口</b>两个输出端（一进二出）。\n\n支持一键切换<b>绿口优先</b>或<b>橙口优先</b>：优先输出端满管或受阻时，余量自动从另一输出端溢出。"
+
+#. ConduitTeeJunction.STRINGS.BUILDINGS.PREFABS.LIQUIDMERGERTEE.NAME
+msgctxt "STRINGS.BUILDINGS.PREFABS.LIQUIDMERGERTEE.NAME"
+msgid "<link=\"LIQUIDMERGERTEE\">Liquid Merger Tee</link>"
+msgstr "<link=\"LIQUIDMERGERTEE\">液体合流三通</link>"
+
+#. ConduitTeeJunction.STRINGS.BUILDINGS.PREFABS.LIQUIDMERGERTEE.DESC
+msgctxt "STRINGS.BUILDINGS.PREFABS.LIQUIDMERGERTEE.DESC"
+msgid "A compact tee fitting with a switchable priority check valve, letting you set primary and backup liquid sources without building bridge junctions."
+msgstr "集成了可切换优先级止回结构的简易三通管件，无需搭建液桥并线即可指定主副水源汇入顺序。"
+
+#. ConduitTeeJunction.STRINGS.BUILDINGS.PREFABS.LIQUIDMERGERTEE.EFFECT
+msgctxt "STRINGS.BUILDINGS.PREFABS.LIQUIDMERGERTEE.EFFECT"
+msgid "Merges two <link=\"ELEMENTS_LIQUID\">Liquid</link> inputs from the <b>White Port</b> and the <b>Orange Port</b> into a single output (2-in, 1-out).\n\nToggle between <b>White Port Priority</b> and <b>Orange Port Priority</b> with one click. When the prioritized input is empty or not full, flow is automatically supplemented from the secondary input."
+msgstr "将<b>白口</b>与<b>橙口</b>两路<link=\"ELEMENTS_LIQUID\">液体</link>输入汇合至一路输出（二进一出）。\n\n支持一键切换<b>白口优先</b>或<b>橙口优先</b>：优先输入端无流量或不满时，自动由另一输入端补流。"
+
+#. ConduitTeeJunction.STRINGS.BUILDINGS.PREFABS.GASSPLITTERTEE.NAME
+msgctxt "STRINGS.BUILDINGS.PREFABS.GASSPLITTERTEE.NAME"
+msgid "<link=\"GASSPLITTERTEE\">Gas Splitter Tee</link>"
+msgstr "<link=\"GASSPLITTERTEE\">气体分流三通</link>"
+
+#. ConduitTeeJunction.STRINGS.BUILDINGS.PREFABS.GASSPLITTERTEE.DESC
+msgctxt "STRINGS.BUILDINGS.PREFABS.GASSPLITTERTEE.DESC"
+msgid "A compact tee fitting with a switchable priority damper, enabling prioritized gas delivery and overflow without gas bridge routing."
+msgstr "集成了可切换优先级风门的简易三通管件，无需气桥绕线即可实现优先供气与余气溢流。"
+
+#. ConduitTeeJunction.STRINGS.BUILDINGS.PREFABS.GASSPLITTERTEE.EFFECT
+msgctxt "STRINGS.BUILDINGS.PREFABS.GASSPLITTERTEE.EFFECT"
+msgid "Splits one <link=\"ELEMENTS_GAS\">Gas</link> conduit into two outputs: the <b>Green Port</b> and the <b>Orange Port</b> (1-in, 2-out).\n\nToggle between <b>Green Port Priority</b> and <b>Orange Port Priority</b> with one click. Excess flow automatically overflows through the secondary output when the prioritized output is full or blocked."
+msgstr "将一路<link=\"ELEMENTS_GAS\">气体</link>管道分流至<b>绿口</b>与<b>橙口</b>两个输出端（一进二出）。\n\n支持一键切换<b>绿口优先</b>或<b>橙口优先</b>：优先输出端满管或受阻时，余量自动从另一输出端溢出。"
+
+#. ConduitTeeJunction.STRINGS.BUILDINGS.PREFABS.GASMERGERTEE.NAME
+msgctxt "STRINGS.BUILDINGS.PREFABS.GASMERGERTEE.NAME"
+msgid "<link=\"GASMERGERTEE\">Gas Merger Tee</link>"
+msgstr "<link=\"GASMERGERTEE\">气体合流三通</link>"
+
+#. ConduitTeeJunction.STRINGS.BUILDINGS.PREFABS.GASMERGERTEE.DESC
+msgctxt "STRINGS.BUILDINGS.PREFABS.GASMERGERTEE.DESC"
+msgid "A compact tee fitting with a switchable priority one-way valve, letting you set primary and backup gas sources without gas bridge junctions."
+msgstr "集成了可切换优先级单向阀的简易三通管件，无需搭建气桥并线即可指定主副气源汇入顺序。"
+
+#. ConduitTeeJunction.STRINGS.BUILDINGS.PREFABS.GASMERGERTEE.EFFECT
+msgctxt "STRINGS.BUILDINGS.PREFABS.GASMERGERTEE.EFFECT"
+msgid "Merges two <link=\"ELEMENTS_GAS\">Gas</link> inputs from the <b>White Port</b> and the <b>Orange Port</b> into a single output (2-in, 1-out).\n\nToggle between <b>White Port Priority</b> and <b>Orange Port Priority</b> with one click. When the prioritized input is empty or not full, flow is automatically supplemented from the secondary input."
+msgstr "将<b>白口</b>与<b>橙口</b>两路<link=\"ELEMENTS_GAS\">气体</link>输入汇合至一路输出（二进一出）。\n\n支持一键切换<b>白口优先</b>或<b>橙口优先</b>：优先输入端无流量或不满时，自动由另一输入端补流。"
+
+#. ConduitTeeJunction.STRINGS.UI.UISIDESCREENS.CONDUIT_TEE.SPLITTER_GREEN_FIRST_LABEL
+msgctxt "STRINGS.UI.UISIDESCREENS.CONDUIT_TEE.SPLITTER_GREEN_FIRST_LABEL"
+msgid "Green Port Priority (Inline)"
+msgstr "绿口输出优先（直通端）"
+
+#. ConduitTeeJunction.STRINGS.UI.UISIDESCREENS.CONDUIT_TEE.SPLITTER_GREEN_FIRST_TOOLTIP
+msgctxt "STRINGS.UI.UISIDESCREENS.CONDUIT_TEE.SPLITTER_GREEN_FIRST_TOOLTIP"
+msgid "Prioritizes output through the <b>Green Port (Inline Output)</b>. Overflows through the <b>Orange Port (Center Branch)</b> when the Green Port is full or blocked."
+msgstr "优先从<b>绿口（直通输出端）</b>输出流体；当绿口满管或受阻时，自动从<b>橙口（中心侧支端）</b>溢出。"
+
+#. ConduitTeeJunction.STRINGS.UI.UISIDESCREENS.CONDUIT_TEE.SPLITTER_ORANGE_FIRST_LABEL
+msgctxt "STRINGS.UI.UISIDESCREENS.CONDUIT_TEE.SPLITTER_ORANGE_FIRST_LABEL"
+msgid "Orange Port Priority (Branch)"
+msgstr "橙口输出优先（侧支端）"
+
+#. ConduitTeeJunction.STRINGS.UI.UISIDESCREENS.CONDUIT_TEE.SPLITTER_ORANGE_FIRST_TOOLTIP
+msgctxt "STRINGS.UI.UISIDESCREENS.CONDUIT_TEE.SPLITTER_ORANGE_FIRST_TOOLTIP"
+msgid "Prioritizes output through the <b>Orange Port (Center Branch)</b>. Overflows through the <b>Green Port (Inline Output)</b> when the Orange Port is full or blocked."
+msgstr "优先从<b>橙口（中心侧支端）</b>输出流体；当橙口满管或受阻时，自动从<b>绿口（直通输出端）</b>溢出。"
+
+#. ConduitTeeJunction.STRINGS.UI.UISIDESCREENS.CONDUIT_TEE.MERGER_WHITE_FIRST_LABEL
+msgctxt "STRINGS.UI.UISIDESCREENS.CONDUIT_TEE.MERGER_WHITE_FIRST_LABEL"
+msgid "White Port Priority (Inline)"
+msgstr "白口输入优先（直通端）"
+
+#. ConduitTeeJunction.STRINGS.UI.UISIDESCREENS.CONDUIT_TEE.MERGER_WHITE_FIRST_TOOLTIP
+msgctxt "STRINGS.UI.UISIDESCREENS.CONDUIT_TEE.MERGER_WHITE_FIRST_TOOLTIP"
+msgid "Prioritizes input from the <b>White Port (Inline Input)</b>. Supplements from the <b>Orange Port (Center Branch)</b> when the White Port is empty or not full."
+msgstr "优先从<b>白口（直通输入端）</b>抽取流体；当白口无流体或不满一格时，自动从<b>橙口（中心侧支端）</b>补充。"
+
+#. ConduitTeeJunction.STRINGS.UI.UISIDESCREENS.CONDUIT_TEE.MERGER_ORANGE_FIRST_LABEL
+msgctxt "STRINGS.UI.UISIDESCREENS.CONDUIT_TEE.MERGER_ORANGE_FIRST_LABEL"
+msgid "Orange Port Priority (Branch)"
+msgstr "橙口输入优先（侧支端）"
+
+#. ConduitTeeJunction.STRINGS.UI.UISIDESCREENS.CONDUIT_TEE.MERGER_ORANGE_FIRST_TOOLTIP
+msgctxt "STRINGS.UI.UISIDESCREENS.CONDUIT_TEE.MERGER_ORANGE_FIRST_TOOLTIP"
+msgid "Prioritizes input from the <b>Orange Port (Center Branch)</b>. Supplements from the <b>White Port (Inline Input)</b> when the Orange Port is empty or not full."
+msgstr "优先从<b>橙口（中心侧支端）</b>抽取流体；当橙口无流体或不满一格时，自动从<b>白口（直通输入端）</b>补充。"
+
+#. ConduitTeeJunction.STRINGS.UI.USERMENUACTIONS.CONDUIT_TEE.SWITCH_TO_ORANGE
+msgctxt "STRINGS.UI.USERMENUACTIONS.CONDUIT_TEE.SWITCH_TO_ORANGE"
+msgid "Switch to: Orange First"
+msgstr "切换为：橙口优先"
+
+#. ConduitTeeJunction.STRINGS.UI.USERMENUACTIONS.CONDUIT_TEE.SWITCH_TO_GREEN
+msgctxt "STRINGS.UI.USERMENUACTIONS.CONDUIT_TEE.SWITCH_TO_GREEN"
+msgid "Switch to: Green First"
+msgstr "切换为：绿口优先"
+
+#. ConduitTeeJunction.STRINGS.UI.USERMENUACTIONS.CONDUIT_TEE.SWITCH_TO_WHITE
+msgctxt "STRINGS.UI.USERMENUACTIONS.CONDUIT_TEE.SWITCH_TO_WHITE"
+msgid "Switch to: White First"
+msgstr "切换为：白口优先"
+
+#. ConduitTeeJunction.STRINGS.UI.USERMENUACTIONS.CONDUIT_TEE.SPLITTER_SWAP_TOOLTIP
+msgctxt "STRINGS.UI.USERMENUACTIONS.CONDUIT_TEE.SPLITTER_SWAP_TOOLTIP"
+msgid "Quickly toggle between Green Port Priority and Orange Port Priority."
+msgstr "在「绿口输出优先」与「橙口输出优先」之间一键切换。"
+
+#. ConduitTeeJunction.STRINGS.UI.USERMENUACTIONS.CONDUIT_TEE.MERGER_SWAP_TOOLTIP
+msgctxt "STRINGS.UI.USERMENUACTIONS.CONDUIT_TEE.MERGER_SWAP_TOOLTIP"
+msgid "Quickly toggle between White Port Priority and Orange Port Priority."
+msgstr "在「白口输入优先」与「橙口输入优先」之间一键切换。"
+
+#. ConduitTeeJunction.STRINGS.BUILDING.STATUSITEMS.CONDUIT_TEE_SPLITTER.GREEN_FIRST
+msgctxt "STRINGS.BUILDING.STATUSITEMS.CONDUIT_TEE_SPLITTER.GREEN_FIRST"
+msgid "Split Priority: Green Port First (Overflow to Orange)"
+msgstr "分流优先级: 绿口输出优先（余量溢至橙口）"
+
+#. ConduitTeeJunction.STRINGS.BUILDING.STATUSITEMS.CONDUIT_TEE_SPLITTER.ORANGE_FIRST
+msgctxt "STRINGS.BUILDING.STATUSITEMS.CONDUIT_TEE_SPLITTER.ORANGE_FIRST"
+msgid "Split Priority: Orange Port First (Overflow to Green)"
+msgstr "分流优先级: 橙口输出优先（余量溢至绿口）"
+
+#. ConduitTeeJunction.STRINGS.BUILDING.STATUSITEMS.CONDUIT_TEE_SPLITTER.TOOLTIP
+msgctxt "STRINGS.BUILDING.STATUSITEMS.CONDUIT_TEE_SPLITTER.TOOLTIP"
+msgid "Use the side screen options or action button below to toggle between Green Port Priority and Orange Port Priority."
+msgstr "可在右侧选项或底部按钮中一键切换「绿口优先」与「橙口优先」。"
+
+#. ConduitTeeJunction.STRINGS.BUILDING.STATUSITEMS.CONDUIT_TEE_MERGER.WHITE_FIRST
+msgctxt "STRINGS.BUILDING.STATUSITEMS.CONDUIT_TEE_MERGER.WHITE_FIRST"
+msgid "Merge Priority: White Port First (Backup from Orange)"
+msgstr "合流优先级: 白口输入优先（不足由橙口补充）"
+
+#. ConduitTeeJunction.STRINGS.BUILDING.STATUSITEMS.CONDUIT_TEE_MERGER.ORANGE_FIRST
+msgctxt "STRINGS.BUILDING.STATUSITEMS.CONDUIT_TEE_MERGER.ORANGE_FIRST"
+msgid "Merge Priority: Orange Port First (Backup from White)"
+msgstr "合流优先级: 橙口输入优先（不足由白口补充）"
+
+#. ConduitTeeJunction.STRINGS.BUILDING.STATUSITEMS.CONDUIT_TEE_MERGER.TOOLTIP
+msgctxt "STRINGS.BUILDING.STATUSITEMS.CONDUIT_TEE_MERGER.TOOLTIP"
+msgid "Use the side screen options or action button below to toggle between White Port Priority and Orange Port Priority."
+msgstr "可在右侧选项或底部按钮中一键切换「白口优先」与「橙口优先」。"
