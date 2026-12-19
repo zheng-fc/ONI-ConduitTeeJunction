@@ -110,7 +110,8 @@ namespace ConduitTeeJunction
 
             if (!keysRegistered)
             {
-                LocString.CreateLocStringKeys(typeof(STRINGS), "");
+                Localization.RegisterForTranslation(typeof(STRINGS));
+                SyncGlobalBuildingStrings();
                 keysRegistered = true;
             }
 
@@ -155,21 +156,18 @@ namespace ConduitTeeJunction
                 if (loadedStrings != null && loadedStrings.Count > 0)
                 {
                     Localization.OverloadStrings(loadedStrings);
-                    foreach (KeyValuePair<string, string> pair in loadedStrings)
-                    {
-                        if (!string.IsNullOrEmpty(pair.Key) && pair.Value != null)
-                        {
-                            Strings.Add(pair.Key, pair.Value);
-                        }
-                    }
-
-                    ApplyLoadedStringsToFields(typeof(STRINGS), loadedStrings);
+                    RewriteStrings(typeof(STRINGS));
+                    SyncGlobalBuildingStrings();
                     Debug.Log($"[ConduitTeeJunction] Loaded {loadedStrings.Count} translations from {poPath}");
                 }
             }
+            else
+            {
+                SyncGlobalBuildingStrings();
+            }
         }
 
-        private static void ApplyLoadedStringsToFields(Type type, Dictionary<string, string> loadedStrings)
+        private static void RewriteStrings(Type type)
         {
             FieldInfo[] fields = type.GetFields(BindingFlags.Public | BindingFlags.Static);
             for (int i = 0; i < fields.Length; i++)
@@ -177,18 +175,36 @@ namespace ConduitTeeJunction
                 FieldInfo field = fields[i];
                 if (field.FieldType == typeof(LocString) &&
                     field.GetValue(null) is LocString loc &&
-                    loc.key.IsValid() &&
-                    loadedStrings.TryGetValue(loc.key.String, out string translated))
+                    loc.key.IsValid())
                 {
-                    field.SetValue(null, new LocString(translated, loc.key.String));
+                    Strings.Add(loc.key.String, loc.text);
                 }
             }
 
             Type[] nestedTypes = type.GetNestedTypes(BindingFlags.Public);
             for (int i = 0; i < nestedTypes.Length; i++)
             {
-                ApplyLoadedStringsToFields(nestedTypes[i], loadedStrings);
+                RewriteStrings(nestedTypes[i]);
             }
+        }
+
+        private static void SyncGlobalBuildingStrings()
+        {
+            Strings.Add("STRINGS.BUILDINGS.PREFABS.LIQUIDSPLITTERTEE.NAME", STRINGS.BUILDINGS.PREFABS.LIQUIDSPLITTERTEE.NAME.text);
+            Strings.Add("STRINGS.BUILDINGS.PREFABS.LIQUIDSPLITTERTEE.DESC", STRINGS.BUILDINGS.PREFABS.LIQUIDSPLITTERTEE.DESC.text);
+            Strings.Add("STRINGS.BUILDINGS.PREFABS.LIQUIDSPLITTERTEE.EFFECT", STRINGS.BUILDINGS.PREFABS.LIQUIDSPLITTERTEE.EFFECT.text);
+
+            Strings.Add("STRINGS.BUILDINGS.PREFABS.LIQUIDMERGERTEE.NAME", STRINGS.BUILDINGS.PREFABS.LIQUIDMERGERTEE.NAME.text);
+            Strings.Add("STRINGS.BUILDINGS.PREFABS.LIQUIDMERGERTEE.DESC", STRINGS.BUILDINGS.PREFABS.LIQUIDMERGERTEE.DESC.text);
+            Strings.Add("STRINGS.BUILDINGS.PREFABS.LIQUIDMERGERTEE.EFFECT", STRINGS.BUILDINGS.PREFABS.LIQUIDMERGERTEE.EFFECT.text);
+
+            Strings.Add("STRINGS.BUILDINGS.PREFABS.GASSPLITTERTEE.NAME", STRINGS.BUILDINGS.PREFABS.GASSPLITTERTEE.NAME.text);
+            Strings.Add("STRINGS.BUILDINGS.PREFABS.GASSPLITTERTEE.DESC", STRINGS.BUILDINGS.PREFABS.GASSPLITTERTEE.DESC.text);
+            Strings.Add("STRINGS.BUILDINGS.PREFABS.GASSPLITTERTEE.EFFECT", STRINGS.BUILDINGS.PREFABS.GASSPLITTERTEE.EFFECT.text);
+
+            Strings.Add("STRINGS.BUILDINGS.PREFABS.GASMERGERTEE.NAME", STRINGS.BUILDINGS.PREFABS.GASMERGERTEE.NAME.text);
+            Strings.Add("STRINGS.BUILDINGS.PREFABS.GASMERGERTEE.DESC", STRINGS.BUILDINGS.PREFABS.GASMERGERTEE.DESC.text);
+            Strings.Add("STRINGS.BUILDINGS.PREFABS.GASMERGERTEE.EFFECT", STRINGS.BUILDINGS.PREFABS.GASMERGERTEE.EFFECT.text);
         }
 
         public static string Get(LocString locString)
