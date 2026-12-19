@@ -1,0 +1,56 @@
+[h1]Conduit Tee Junctions | 可调优先级三通管道[/h1]
+
+[quote][b]【Powered by AI / AI 开发制作声明】[/b]
+本 Mod 的代码设计、程序实现、文档说明及封面插图均由 AI（人工智能）辅助开发制作，并经由人类作者整理与游戏内验证。特此透明告知，欢迎各位玩家放心体验并在评论区反馈任何问题或建议！[/quote]
+
+厌倦了为了做一次「优先分流」或「优先合流」而绕一大圈管道桥？
+本 Mod 新增 4 种极简紧凑的[b]液体/气体三通管道[/b]，内置直观的[b]二选一优先端口切换[/b]，零耗电、支持 360° 旋转、可嵌入墙内铺设，让水气管道布线干净利落！
+
+[hr][/hr]
+[h2]新增建筑（共 4 种）[/h2]
+
+[list]
+[*][b]液体分流三通[/b]（水管菜单 · 基础水管解锁）：1 输入（左白口）→ 2 输出（右[b]绿口[/b] + 中[b]橙口[/b]）
+[*][b]液体合流三通[/b]（水管菜单 · 基础水管解锁）：2 输入（左[b]白口[/b] + 中[b]橙口[/b]）→ 1 输出（右绿口）
+[*][b]气体分流三通[/b]（通风菜单 · 基础气体管道解锁）：1 输入（左白口）→ 2 输出（右[b]绿口[/b] + 中[b]橙口[/b]）
+[*][b]气体合流三通[/b]（通风菜单 · 基础气体管道解锁）：2 输入（左[b]白口[/b] + 中[b]橙口[/b]）→ 1 输出（右绿口）
+[/list]
+
+[hr][/hr]
+[h2]极简二选一优先级[/h2]
+
+选中三通管道后，右侧面板直接提供两个单选按钮（亦可用底部快捷按钮一键切换，完整支持[b]复制设置[/b]）：
+[list]
+[*][b]分流三通（一输入二输出）[/b]：
+  - [b]绿口输出优先[/b]（默认）：优先走绿口，满管或受阻时余量自动从中心橙口溢出；
+  - [b]橙口输出优先[/b]：优先走中心橙口，满管或受阻时余量自动从绿口溢出。
+[*][b]合流三通（二输入一输出）[/b]：
+  - [b]白口输入优先[/b]（默认）：优先从白口输入，无流体或不满一格时自动从中心橙口补足；
+  - [b]橙口输入优先[/b]：优先从中心橙口输入，无流体或不满一格时自动从白口补足。
+[/list]
+
+[hr][/hr]
+[h2]建筑特点与兼容性[/h2]
+[list]
+[*]占地 3×1，位于管道桥图层，可跨管、可埋墙、支持 [b]O[/b] 键 360° 旋转、完全不耗电。
+[*]兼容《缺氧》本体及所有 DLC，零前置依赖。
+[*]提示：卸载 Mod 前请先拆除存档内已建造的三通管道。
+[/list]
+
+[hr][/hr]
+[h2]开源源码 / Source Code[/h2]
+本 Mod 已完全开源，欢迎查阅源码、提交 Issue 或 PR：
+[url=https://github.com/zheng-fc/ONI-ConduitTeeJunction]https://github.com/zheng-fc/ONI-ConduitTeeJunction[/url]
+
+[hr][/hr]
+[h1]English Description[/h1]
+[quote][b][Powered by AI / Code by AI][/b] This mod's code, description, and cover artwork were developed and generated with AI assistance, and tested/verified by the author. Feedback and bug reports are welcome![/quote]
+
+Adds 4 compact, power-free [b]Liquid & Gas Tee Junctions[/b] (1-in-2-out Splitters and 2-in-1-out Mergers) with clean two-option port priority!
+
+[list]
+[*][b]Liquid / Gas Splitter Tee[/b]: Toggle between [b]Green Output Priority[/b] (overflow to center Orange port) and [b]Orange Output Priority[/b] (overflow to Green port).
+[*][b]Liquid / Gas Merger Tee[/b]: Toggle between [b]White Input Priority[/b] (supplement from center Orange port) and [b]Orange Input Priority[/b] (supplement from White port).
+[*][b]Clean & Compact[/b]: 3×1 bridge layer, 360° rotatable, buildable inside walls, Copy Settings supported, zero dependencies.
+[*][b]Open Source[/b]: [url=https://github.com/zheng-fc/ONI-ConduitTeeJunction]GitHub Repository[/url]
+[/list]

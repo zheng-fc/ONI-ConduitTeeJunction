@@ -1,0 +1,3 @@
+title: "Conduit Tee Junctions (可调优先级三通管道)"
+description: "【Powered by AI / AI 开发制作】新增液体与气体分流/合流三通管道（一输入二输出、二输入一输出），无需耗电、支持360°旋转与墙内铺设，可一键切换绿口/白口与橙口优先顺序。源码: https://github.com/zheng-fc/ONI-ConduitTeeJunction"
+staticID: "ConduitTeeJunction"
