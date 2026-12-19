@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 
 namespace ConduitTeeJunction
 {
@@ -109,7 +111,6 @@ namespace ConduitTeeJunction
             if (!keysRegistered)
             {
                 LocString.CreateLocStringKeys(typeof(STRINGS), "");
-                Localization.RegisterForTranslation(typeof(STRINGS));
                 keysRegistered = true;
             }
 
@@ -150,7 +151,43 @@ namespace ConduitTeeJunction
 
             if (poPath != null)
             {
-                Localization.OverloadStrings(Localization.LoadStringsFile(poPath, false));
+                Dictionary<string, string> loadedStrings = Localization.LoadStringsFile(poPath, false);
+                if (loadedStrings != null && loadedStrings.Count > 0)
+                {
+                    Localization.OverloadStrings(loadedStrings);
+                    foreach (KeyValuePair<string, string> pair in loadedStrings)
+                    {
+                        if (!string.IsNullOrEmpty(pair.Key) && pair.Value != null)
+                        {
+                            Strings.Add(pair.Key, pair.Value);
+                        }
+                    }
+
+                    ApplyLoadedStringsToFields(typeof(STRINGS), loadedStrings);
+                    Debug.Log($"[ConduitTeeJunction] Loaded {loadedStrings.Count} translations from {poPath}");
+                }
+            }
+        }
+
+        private static void ApplyLoadedStringsToFields(Type type, Dictionary<string, string> loadedStrings)
+        {
+            FieldInfo[] fields = type.GetFields(BindingFlags.Public | BindingFlags.Static);
+            for (int i = 0; i < fields.Length; i++)
+            {
+                FieldInfo field = fields[i];
+                if (field.FieldType == typeof(LocString) &&
+                    field.GetValue(null) is LocString loc &&
+                    loc.key.IsValid() &&
+                    loadedStrings.TryGetValue(loc.key.String, out string translated))
+                {
+                    field.SetValue(null, new LocString(translated, loc.key.String));
+                }
+            }
+
+            Type[] nestedTypes = type.GetNestedTypes(BindingFlags.Public);
+            for (int i = 0; i < nestedTypes.Length; i++)
+            {
+                ApplyLoadedStringsToFields(nestedTypes[i], loadedStrings);
             }
         }
 
