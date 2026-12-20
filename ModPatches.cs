@@ -116,4 +116,65 @@ namespace ConduitTeeJunction
             }
         }
     }
+
+    /// <summary>
+    /// 修复在气体/液体管道覆盖层下悬停三通管道时不显示建筑名称与悬停卡的问题：
+    /// 原版 ShouldShowGasConduitOverlay / ShouldShowLiquidConduitOverlay 仅硬编码白名单 5 种组件，
+    /// 此补丁针对已建成三通管道（ConduitTee）与建造中蓝图（Building.Def.PrefabID）按流体类型精准放行。
+    /// </summary>
+    [HarmonyPatch(typeof(SelectToolHoverTextCard), "ShouldShowSelectableInCurrentOverlay")]
+    internal static class Patch_SelectToolHoverTextCard_ShouldShowSelectableInCurrentOverlay
+    {
+        private static void Postfix(KSelectable selectable, ref bool __result)
+        {
+            if (__result || selectable == null || OverlayScreen.Instance == null)
+            {
+                return;
+            }
+
+            HashedString mode = OverlayScreen.Instance.GetMode();
+            if (mode == OverlayModes.GasConduits.ID)
+            {
+                if (IsConduitTeeSelectable(selectable, ConduitType.Gas))
+                {
+                    __result = true;
+                }
+            }
+            else if (mode == OverlayModes.LiquidConduits.ID)
+            {
+                if (IsConduitTeeSelectable(selectable, ConduitType.Liquid))
+                {
+                    __result = true;
+                }
+            }
+        }
+
+        private static bool IsConduitTeeSelectable(KSelectable selectable, ConduitType expectedType)
+        {
+            ConduitTee tee = selectable.GetComponent<ConduitTee>();
+            if (tee != null)
+            {
+                return tee.conduitType == expectedType;
+            }
+
+            Building building = selectable.GetComponent<Building>();
+            if (building == null || building.Def == null)
+            {
+                return false;
+            }
+
+            string prefabId = building.Def.PrefabID;
+            if (expectedType == ConduitType.Gas)
+            {
+                return prefabId == GasSplitterTeeConfig.ID || prefabId == GasMergerTeeConfig.ID;
+            }
+
+            if (expectedType == ConduitType.Liquid)
+            {
+                return prefabId == LiquidSplitterTeeConfig.ID || prefabId == LiquidMergerTeeConfig.ID;
+            }
+
+            return false;
+        }
+    }
 }
